@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lumai": {
+      "url": "https://lumai.us/mcp/visibility",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
