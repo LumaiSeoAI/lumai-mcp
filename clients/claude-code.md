@@ -2,31 +2,31 @@
 
 Product page: [lumai.us/mcp/claude-code](https://lumai.us/mcp/claude-code)
 
-## Where to connect
+## One-line install
 
-Claude Code MCP settings (project or user config).
+```bash
+claude mcp add --transport http lumai https://lumai.us/mcp/visibility \
+  --header "Authorization: Bearer YOUR_API_KEY"
+```
 
-## Steps
+Then `/mcp` inside Claude Code → confirm **Connected**.
 
-1. Create a read-only Lumai key in Workspace → API & MCP.
-2. Add the Lumai server to your Claude Code MCP JSON.
-3. Ask Claude Code to summarise a brand’s 30-day mention rate or next steps.
-
-## Config (`mcp.json`)
+## Or .mcp.json
 
 ```json
 {
   "mcpServers": {
     "lumai": {
+      "type": "http",
       "url": "https://lumai.us/mcp/visibility",
       "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
+        "Authorization": "Bearer ${LUMAI_API_KEY}"
       }
     }
   }
 }
 ```
 
-## Tip
+Claude Code expands `${VAR}`. Cursor uses `${env:VAR}` — do not mix them.
 
-Prefer a read-only key in CLI agents — Lumai MCP never writes, but least privilege still helps.
+Claude.ai / Desktop: [clients/claude.md](./claude.md)

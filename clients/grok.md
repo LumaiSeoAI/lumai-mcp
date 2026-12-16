@@ -2,31 +2,26 @@
 
 Product page: [lumai.us/mcp/grok](https://lumai.us/mcp/grok)
 
-## Where to connect
+## Grok app
 
-Grok / xAI MCP or custom tool connector (where enabled).
+grok.com → Connectors → New Connector → Custom → URL `https://lumai.us/mcp/visibility` → authenticate with your Lumai API key / Bearer header.
 
-## Steps
+## CLI
 
-1. Create a Lumai key under Workspace → API & MCP.
-2. Add the MCP URL and bearer header in Grok’s tool / MCP settings.
-3. Ask Grok to compare your brand against rivals for a given engine.
+```bash
+grok mcp add --transport http lumai https://lumai.us/mcp/visibility \
+  --header "Authorization: Bearer ${LUMAI_API_KEY}"
+```
 
-## Config
+## xAI API
 
 ```json
 {
-  "mcpServers": {
-    "lumai": {
-      "url": "https://lumai.us/mcp/visibility",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
+  "type": "mcp",
+  "server_url": "https://lumai.us/mcp/visibility",
+  "server_label": "lumai",
+  "authorization": "YOUR_API_KEY"
 }
 ```
 
-## Tip
-
-All seven Lumai MCP tools are read-only — safe to explore in chat.
+App/CLI config is not shared with the API. Prefer a read-only key on Growth or Agency.

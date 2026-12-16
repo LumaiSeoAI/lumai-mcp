@@ -2,31 +2,29 @@
 
 Product page: [lumai.us/mcp/chatgpt](https://lumai.us/mcp/chatgpt)
 
-## Where to connect
+## ChatGPT web (plugins)
 
-ChatGPT settings → Connectors / MCP (where available on your plan).
+Plugins → + → **Add custom MCP server**.
 
-## Steps
+OpenAI’s UI supports **OAuth**, **No authentication**, or mixed — **not** a static `Authorization: Bearer` key.
 
-1. Create a Lumai API key under Workspace → API & MCP.
-2. Add Lumai as an MCP server using the URL below and the Authorization header.
-3. In a chat, ask for brand overview, rival comparison or top cited domains.
+Lumai requires a workspace API key today, so the web connector **cannot finish auth** until Lumai ships MCP OAuth. Use Codex / Desktop below, or Claude / Cursor / Claude Code.
 
-## Config
+## ChatGPT Desktop / Codex (Bearer works)
 
-```json
-{
-  "mcpServers": {
-    "lumai": {
-      "url": "https://lumai.us/mcp/visibility",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
-}
+Shared config: `~/.codex/config.toml`.
+
+```bash
+export LUMAI_API_KEY=YOUR_API_KEY
+codex mcp add lumai --url https://lumai.us/mcp/visibility --bearer-token-env-var LUMAI_API_KEY
 ```
 
-## Tip
+Or hand-edit:
 
-If your ChatGPT workspace uses a connector UI, paste the same URL and bearer token there.
+```toml
+[mcp_servers.lumai]
+url = "https://lumai.us/mcp/visibility"
+bearer_token_env_var = "LUMAI_API_KEY"
+```
+
+Plans: **Growth** or **Agency**. Prefer a read-only key.

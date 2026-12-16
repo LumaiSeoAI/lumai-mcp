@@ -2,19 +2,13 @@
 
 Product page: [lumai.us/mcp/cursor](https://lumai.us/mcp/cursor)
 
-## Where to connect
+## Settings
 
-Cursor Settings → MCP → Add new global MCP server.
+Settings → MCP → Add new global MCP server (or edit the JSON file).
 
-## Steps
-
-1. Copy a Lumai API key from Workspace → API & MCP.
-2. Add a new MCP server in Cursor with the JSON below (or merge into `~/.cursor/mcp.json`).
-3. In Agent chat, ask for brand overview or next steps for a slug you track.
-
-## Config
-
-Ready-made file: [`../configs/cursor-mcp.json`](../configs/cursor-mcp.json)
+1. Create a read-only Lumai key (Workspace → API & MCP, Growth or Agency).
+2. `export LUMAI_API_KEY=your_key` in your shell profile, then **fully restart Cursor**.
+3. Merge into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project).
 
 ```json
 {
@@ -22,13 +16,13 @@ Ready-made file: [`../configs/cursor-mcp.json`](../configs/cursor-mcp.json)
     "lumai": {
       "url": "https://lumai.us/mcp/visibility",
       "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
+        "Authorization": "Bearer ${env:LUMAI_API_KEY}"
       }
     }
   }
 }
 ```
 
-## Tip
+Cursor expands `${env:NAME}`. Remote servers do **not** support `envFile`.
 
-After saving, reload MCP in Cursor if tools do not appear immediately.
+Ready-made: [`configs/cursor-mcp.json`](../configs/cursor-mcp.json)

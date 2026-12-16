@@ -2,31 +2,21 @@
 
 Product page: [lumai.us/mcp/codex](https://lumai.us/mcp/codex)
 
-## Where to connect
+## CLI
 
-Codex / OpenAI agent MCP configuration.
-
-## Steps
-
-1. Generate a Lumai bearer key (Workspace → API & MCP).
-2. Register `https://lumai.us/mcp/visibility` with the Authorization header.
-3. Ask Codex to fetch competitor comparison or search stored answers.
-
-## Config
-
-```json
-{
-  "mcpServers": {
-    "lumai": {
-      "url": "https://lumai.us/mcp/visibility",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
-}
+```bash
+export LUMAI_API_KEY=YOUR_API_KEY
+codex mcp add lumai --url https://lumai.us/mcp/visibility --bearer-token-env-var LUMAI_API_KEY
 ```
 
-## Tip
+Verify: `codex mcp get lumai`
 
-REST remains available at `/api/v1` for scripts that prefer plain HTTP over MCP tools.
+## config.toml
+
+```toml
+[mcp_servers.lumai]
+url = "https://lumai.us/mcp/visibility"
+bearer_token_env_var = "LUMAI_API_KEY"
+```
+
+Shared with ChatGPT Desktop MCP. Prefer a read-only key on Growth or Agency.
